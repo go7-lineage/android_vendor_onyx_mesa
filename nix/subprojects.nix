@@ -34,9 +34,9 @@ linkFarm "mesa-packagecache" (
         sha256 = "e30c8c32f79fd4563a86a5c9cfe419568c35b775077c2d1428170081129406b4";
       }
       {
-        name = "libdrm-2.4.123.tar.xz";
-        url = "https://dri.freedesktop.org/libdrm/libdrm-2.4.123.tar.xz";
-        sha256 = "a2b98567a149a74b0f50e91e825f9c0315d86e7be9b74394dae8b298caadb79e";
+        name = "libdrm-2.4.133.tar.xz";
+        url = "https://dri.freedesktop.org/libdrm/libdrm-2.4.133.tar.xz";
+        sha256 = "fc68f9d0ba2ea63c9432a299e14fea09fad7a8a66e8039fcd7802ca59f77b4f5";
       }
     ]
 )

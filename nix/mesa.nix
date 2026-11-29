@@ -1,7 +1,7 @@
 {
   stdenv,
   callPackage,
-  mesa,
+  fetchFromGitLab,
   llvmPackages_22,
   meson,
   ninja,
@@ -13,6 +13,14 @@
   python3,
 }:
 let
+  version = "26.3.1";
+  src = fetchFromGitLab {
+    domain = "gitlab.freedesktop.org";
+    owner = "mesa";
+    repo = "mesa";
+    rev = "mesa-${version}";
+    hash = "sha256-wOftyyAhQT/gtCZrmVPnqkSPvUKJlSExTe0++5MZj44=";
+  };
   toolchain = callPackage ./toolchain.nix { };
   subprojects = callPackage ./subprojects.nix { };
 
@@ -41,7 +49,7 @@ let
   ];
 in
 stdenv.mkDerivation {
-  name = "mesa-android-arm64-${mesa.version}";
+  name = "mesa-android-arm64-${version}";
 
   nativeBuildInputs = [
     llvmPackages_22.clang-unwrapped
@@ -68,8 +76,9 @@ stdenv.mkDerivation {
   PYTHONHASHSEED = "0";
 
   buildCommand = ''
-    cp -r ${mesa.src} src
+    cp -r ${src} src
     chmod -R u+w src
+    patchShebangs --build src
     ln -s ${subprojects} src/subprojects/packagecache
     meson setup build src ${toString options}
     meson compile -C build -j $NIX_BUILD_CORES
