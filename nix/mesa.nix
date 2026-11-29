@@ -27,7 +27,7 @@ let
   options = [
     "--cross-file=${toolchain}/cross.ini"
     "--wrap-mode=nodownload"
-    "--force-fallback-for=zlib,expat,libdrm"
+    "--force-fallback-for=zlib,libdrm"
     "-Dallow-fallback-for=libdrm"
     "-Dbuildtype=release"
     "-Dplatforms=android"

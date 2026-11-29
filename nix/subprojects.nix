@@ -24,16 +24,6 @@ linkFarm "mesa-packagecache" (
         sha256 = "e79b98eb24a75392009cec6f99ca5cdca9881ff20bfa174e8b8926d5c7a47095";
       }
       {
-        name = "expat-2.5.0.tar.bz2";
-        url = "${wrapdb}/expat_2.5.0-3/expat-2.5.0.tar.bz2";
-        sha256 = "ef2420f0232c087801abf705e89ae65f6257df6b7931d37846a193ef2e8cdcbe";
-      }
-      {
-        name = "expat_2.5.0-3_patch.zip";
-        url = patch "expat_2.5.0-3";
-        sha256 = "e30c8c32f79fd4563a86a5c9cfe419568c35b775077c2d1428170081129406b4";
-      }
-      {
         name = "libdrm-2.4.133.tar.xz";
         url = "https://dri.freedesktop.org/libdrm/libdrm-2.4.133.tar.xz";
         sha256 = "fc68f9d0ba2ea63c9432a299e14fea09fad7a8a66e8039fcd7802ca59f77b4f5";
