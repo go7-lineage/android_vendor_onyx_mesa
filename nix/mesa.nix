@@ -78,6 +78,7 @@ stdenv.mkDerivation {
   buildCommand = ''
     cp -r ${src} src
     chmod -R u+w src
+    patch -p1 -d src < ${./patches/u_gralloc-minigbm.patch}
     patchShebangs --build src
     ln -s ${subprojects} src/subprojects/packagecache
     meson setup build src ${toString options}
